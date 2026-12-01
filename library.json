@@ -1,0 +1,24 @@
+{
+  "title": "Map Annotation Editor",
+  "description": "Editor widget for drawing points, lines and polygons on an image",
+  "machineName": "H5PEditor.MapAnnotation",
+  "majorVersion": 1,
+  "minorVersion": 8,
+  "patchVersion": 32,
+  "runnable": 0,
+  "author": "UrmasV",
+  "license": "MIT",
+  "preloadedJs": [
+    {
+      "path": "scripts/map-conditional.js"
+    },
+    {
+      "path": "scripts/map-annotation.js"
+    }
+  ],
+  "preloadedCss": [
+    {
+      "path": "styles/map-annotation.css"
+    }
+  ]
+}

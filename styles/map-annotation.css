@@ -1,0 +1,685 @@
+.h5peditor-map-annotation {
+  position: relative;
+}
+.h5peditor-map-annotation .hma-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.5em 0;
+}
+.h5peditor-map-annotation .hma-tool {
+  border: 1px solid #c5cdd6;
+  background: #fff;
+  border-radius: 0.35em;
+  padding: 0.35em 0.8em;
+  font-size: 0.9em;
+  cursor: pointer;
+  color: #2c3e50;
+}
+.h5peditor-map-annotation .hma-tool:hover {
+  background: #eef4fb;
+}
+.h5peditor-map-annotation .hma-tool.hma-active {
+  background: #1f6fb5;
+  border-color: #1f6fb5;
+  color: #fff;
+}
+.h5peditor-map-annotation .hma-tool-icon {
+  margin-right: 0.4em;
+}
+.h5peditor-map-annotation .hma-finish {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+.h5peditor-map-annotation .hma-cancel {
+  background: #b34040;
+  border-color: #b34040;
+  color: #fff;
+}
+.h5peditor-map-annotation .hma-body {
+  display: flex;
+  gap: 0.8em;
+  align-items: flex-start;
+}
+.h5peditor-map-annotation .hma-canvas-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0.6em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.35em;
+  max-height: 420px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f6f8fa;
+}
+.h5peditor-map-annotation .hma-placeholder {
+  padding: 3em 1em;
+  text-align: center;
+  color: #6b7785;
+  font-style: italic;
+}
+.h5peditor-map-annotation .hma-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.h5peditor-map-annotation .hma-canvas-inner {
+  position: relative;
+  width: 100%;
+}
+.h5peditor-map-annotation .hma-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: none;
+}
+.h5peditor-map-annotation .hma-shape {
+  stroke: #1f6fb5;
+  stroke-width: 2.5;
+  cursor: default;
+}
+.h5peditor-map-annotation circle.hma-shape {
+  fill: #1f6fb533;
+}
+.h5peditor-map-annotation polyline.hma-shape {
+  fill: none;
+}
+.h5peditor-map-annotation polygon.hma-shape {
+  fill: #1f6fb533;
+}
+.h5peditor-map-annotation .hma-shape.hma-selected {
+  stroke-width: 4;
+}
+.h5peditor-map-annotation circle.hma-shape.hma-selected {
+  fill: #1f6fb533;
+}
+.h5peditor-map-annotation polygon.hma-shape.hma-selected {
+  fill: #1f6fb533;
+}
+.h5peditor-map-annotation .hma-vertex {
+  fill: #fff;
+  stroke: #1f6fb5;
+  stroke-width: 2;
+  cursor: default;
+}
+.h5peditor-map-annotation .hma-draft {
+  fill: none;
+  stroke: #1f6fb5;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.h5peditor-map-annotation .hma-draft-vertex {
+  fill: #fff;
+  stroke: #1f6fb5;
+  stroke-width: 2;
+}
+.h5peditor-map-annotation .hma-label {
+  font-size: 22px;
+  fill: #1b2a38;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+  font-family: sans-serif;
+}
+.h5peditor-map-annotation .hma-coord-wrap {
+  flex: 1 1 65%;
+  min-width: 14em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.35em;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.h5peditor-map-annotation .hma-coord-title {
+  padding: 0.4em 0.7em;
+  font-weight: bold;
+  border-bottom: 1px solid #e2e7ec;
+  background: #f6f8fa;
+  border-radius: 0.35em 0.35em 0 0;
+}
+.h5peditor-map-annotation .hma-coord-panel {
+  padding: 0.55em 0.7em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  flex: 1;
+  min-height: 8em;
+}
+.h5peditor-map-annotation .hma-coord-empty {
+  color: #6b7785;
+  font-style: italic;
+}
+.h5peditor-map-annotation .hma-coord-name {
+  font-weight: 600;
+  color: #14497c;
+}
+.h5peditor-map-annotation .hma-coord-help {
+  font-size: 0.78em;
+  color: #6b7785;
+}
+.h5peditor-map-annotation .hma-coord-panel .hma-coords {
+  width: 100%;
+  flex: none;
+  box-sizing: border-box;
+}
+.h5peditor-map-annotation .hma-list-wrap {
+  flex: 1 1 35%;
+  min-width: 11em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.35em;
+  background: #fff;
+}
+.h5peditor-map-annotation .hma-list-title {
+  padding: 0.4em 0.7em;
+  font-weight: bold;
+  border-bottom: 1px solid #e2e7ec;
+  background: #f6f8fa;
+  border-radius: 0.35em 0.35em 0 0;
+}
+.h5peditor-map-annotation .hma-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 22em;
+  overflow-y: auto;
+}
+.h5peditor-map-annotation .hma-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.55em;
+  border-bottom: 1px solid #eef1f4;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-row-selected {
+  background: #fdf3e7;
+}
+.h5peditor-map-annotation .hma-row-icon {
+  color: #1f6fb5;
+  width: 1.2em;
+  text-align: center;
+}
+.h5peditor-map-annotation .hma-name {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 0.25em;
+  padding: 0.2em 0.35em;
+  font: inherit;
+  background: transparent;
+}
+.h5peditor-map-annotation .hma-name:focus {
+  border-color: #1f6fb5;
+  background: #fff;
+  outline: none;
+}
+.h5peditor-map-annotation .hma-delete {
+  border: none;
+  background: none;
+  color: #b34040;
+  font-size: 1.2em;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0.2em;
+}
+.h5peditor-map-annotation .hma-empty {
+  padding: 0.8em;
+  color: #6b7785;
+  font-style: italic;
+}
+.h5peditor-map-annotation .hma-hint {
+  margin-top: 0.45em;
+  font-size: 0.85em;
+  color: #6b7785;
+}
+@media (max-width: 640px) {
+  .h5peditor-map-annotation .hma-body {
+    flex-direction: column;
+  }
+  .h5peditor-map-annotation .hma-list-wrap {
+    width: 100%;
+  }
+}
+.h5peditor-map-annotation .hma-shape.hma-mismatch {
+  stroke: #b34040;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.h5peditor-map-annotation .hma-row-mismatch {
+  background: #fdeeee;
+}
+.h5peditor-map-annotation .hma-warning {
+  margin-top: 0.45em;
+  padding: 0.45em 0.7em;
+  font-size: 0.85em;
+  color: #8a3030;
+  background: #fdeeee;
+  border: 1px solid #e3b6b6;
+  border-radius: 0.35em;
+}
+.h5peditor-map-annotation .hma-vertex-ghost {
+  fill: rgba(255, 255, 255, 0.75);
+  stroke: #1f6fb5;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+  cursor: copy;
+}
+.h5peditor-map-annotation .hma-vertex-ghost:hover {
+  fill: #ffe2c4;
+}
+.h5peditor-map-annotation .hma-hide-labels .hma-label {
+  display: none;
+}
+.h5peditor-map-annotation .hma-eye {
+  margin-left: auto;
+}
+.h5peditor-map-annotation .hma-eye:not(.hma-active) {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.h5peditor-map-annotation .hma-row {
+  flex-wrap: wrap;
+}
+.h5peditor-map-annotation .hma-size-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.1em 0.2em 0.2em 1.65em;
+}
+.h5peditor-map-annotation .hma-size-label {
+  font-size: 0.8em;
+  color: #6b7785;
+  white-space: nowrap;
+}
+.h5peditor-map-annotation .hma-size-row input[type="range"] {
+  flex: 1;
+  min-width: 4em;
+  margin: 0;
+}
+.h5peditor-map-annotation .hma-row-toggle {
+  border: 1px solid #c5cdd6;
+  background: #f7fbff;
+  cursor: pointer;
+  font-size: 0.85em;
+  line-height: 1;
+  padding: 0.15em 0.2em;
+  color: #4a5a68;
+  border-radius: 0.25em;
+}
+.h5peditor-map-annotation .hma-row-toggle:hover {
+  background: #e7ecf1;
+}
+.h5peditor-map-annotation .hma-row-toggle-name {
+  font-weight: 600;
+  font-size: 0.78em;
+}
+.h5peditor-map-annotation .hma-row-toggle.hma-off {
+  position: relative;
+  background: #ffd59e;
+}
+.h5peditor-map-annotation .hma-row-toggle.hma-off .hma-tog-ico {
+  opacity: 0.8;
+}
+.h5peditor-map-annotation .hma-tog-ico {
+  pointer-events: none;
+}
+.h5peditor-map-annotation .hma-row-toggle.hma-off::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 3px;
+  bottom: 3px;
+  background: linear-gradient(135deg,
+    transparent calc(50% - 1px),
+    #4a5a68 calc(50% - 1px),
+    #4a5a68 calc(50% + 1px),
+    transparent calc(50% + 1px));
+  pointer-events: none;
+}
+.h5peditor-map-annotation .hma-color {
+  width: 2em;
+  height: 1.7em;
+  padding: 0.1em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.3em;
+  background: #fff;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-style-reset {
+  font-size: 1.05em;
+}
+.h5peditor-map-annotation .hma-opacity {
+  flex: 0 1 5em;
+  min-width: 3em;
+}
+.h5peditor-map-annotation .hma-task-actions {
+  margin-top: 0.7em;
+  padding-top: 0.6em;
+  border-top: 1px dashed #d0d7de;
+}
+.h5peditor-map-annotation .hma-copy-task {
+  border: 1px solid #1f6fb5;
+  background: #eef4fb;
+  color: #14497c;
+  border-radius: 0.35em;
+  padding: 0.4em 0.9em;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-copy-task:hover {
+  background: #dcebf8;
+}
+.h5peditor-map-annotation .hma-coord-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.2em 0.2em 0.3em 1.65em;
+}
+.h5peditor-map-annotation .hma-coords {
+  min-width: 8em;
+  min-height: 7em;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.82em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.3em;
+  padding: 0.3em 0.4em;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.h5peditor-map-annotation .hma-coords:focus {
+  border-color: #1f6fb5;
+  outline: none;
+}
+.h5peditor-map-annotation .hma-coords-invalid {
+  border-color: #c62828;
+  background: #fdeeee;
+}
+
+.h5peditor-map-annotation .hma-swatch {
+  width: 1.9em;
+  height: 1.7em;
+  padding: 0;
+  border: 1px solid #9aa6b2;
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-color-pop {
+  position: absolute;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid #9aa6b2;
+  border-radius: 0.4em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  padding: 0.5em 0.6em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  min-width: 9em;
+}
+.h5peditor-map-annotation .hma-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  font-size: 0.85em;
+  color: #2c3e50;
+}
+.h5peditor-map-annotation .hma-pop-row .hma-color {
+  width: 2.2em;
+  height: 1.7em;
+  padding: 0.1em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.3em;
+}
+.h5peditor-map-annotation .hma-pop-row .hma-opacity {
+  flex: 1;
+  min-width: 5em;
+}
+.h5peditor-map-annotation .hma-pop-row .hma-opacity-num {
+  width: 3.4em;
+  flex: none;
+  padding: 0.15em 0.3em;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.3em;
+  font-size: 1em;
+  text-align: right;
+}
+.h5peditor-map-annotation .hma-grip {
+  cursor: grab;
+  color: #9aa6b2;
+  font-size: 0.9em;
+  letter-spacing: -2px;
+  padding: 0 0.15em;
+  user-select: none;
+}
+.h5peditor-map-annotation .hma-grip:active {
+  cursor: grabbing;
+}
+.h5peditor-map-annotation .hma-row.hma-dragging {
+  opacity: 0.5;
+}
+.h5peditor-map-annotation .hma-row.hma-drop-before {
+  box-shadow: inset 0 2px 0 #1f6fb5;
+}
+.h5peditor-map-annotation .hma-row.hma-drop-after {
+  box-shadow: inset 0 -2px 0 #1f6fb5;
+}
+.h5peditor-map-annotation .hma-pop-title {
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #14497c;
+}
+
+.h5peditor-map-annotation .hma-cp-sv {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  border-radius: 0.35em;
+  border: 1px solid #c5cdd6;
+  cursor: crosshair;
+  touch-action: none;
+}
+.h5peditor-map-annotation .hma-cp-svcur {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.h5peditor-map-annotation .hma-cp-mid {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.h5peditor-map-annotation .hma-cp-preview {
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  border: 1px solid #c5cdd6;
+  flex: none;
+}
+.h5peditor-map-annotation .hma-cp-hue {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%,
+    #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+.h5peditor-map-annotation .hma-cp-huethumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.5px solid #9aa6b2;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.h5peditor-map-annotation .hma-cp-rgb {
+  display: flex;
+  gap: 0.4em;
+  text-align: center;
+}
+.h5peditor-map-annotation .hma-cp-num {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  font-size: 0.78em;
+  color: #4a5a68;
+}
+.h5peditor-map-annotation .hma-cp-num input {
+  width: 100%;
+  padding: 0.25em;
+  text-align: center;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.25em;
+  font-size: 1.05em;
+}
+.h5peditor-map-annotation .hma-cp-num span {
+  font-weight: 600;
+}
+
+.h5peditor-map-annotation .hma-canvas-help {
+  margin: 0.35em 0 0.5em;
+  padding: 0.4em 0.6em;
+  background: #eef4fb;
+  border-left: 3px solid #1f6fb5;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: #3a4a59;
+}
+.h5peditor-map-annotation .hma-mandatory-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.3em 0 0.1em 1.8em;
+  font-size: 0.9em;
+  color: #2c3e50;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-mandatory-row input {
+  margin: 0;
+}
+
+/* Sildi asukoha valija (3x3) */
+.h5peditor-map-annotation .hma-labelpos { padding: 0.1em 0.2em 0.2em 1.65em; }
+.h5peditor-map-annotation .hma-labelpos-toggle {
+  font-size: 0.8em;
+  color: #6b7785;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+.h5peditor-map-annotation .hma-labelpos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1.7em);
+  grid-template-rows: repeat(3, 1.7em);
+  gap: 2px;
+  margin-top: 0.3em;
+}
+.h5peditor-map-annotation .hma-lp-cell {
+  border: 1px solid #b8c5d1;
+  background: #fff;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9em;
+  line-height: 1;
+  padding: 0;
+  color: #4a5a68;
+}
+.h5peditor-map-annotation .hma-lp-cell:hover { background: #eef3f8; }
+.h5peditor-map-annotation .hma-lp-active { background: #1f6fb5; color: #fff; border-color: #1f6fb5; }
+.h5peditor-map-annotation .hma-lp-nw::before { content: '\2196'; }
+.h5peditor-map-annotation .hma-lp-n::before  { content: '\2191'; }
+.h5peditor-map-annotation .hma-lp-ne::before { content: '\2197'; }
+.h5peditor-map-annotation .hma-lp-w::before  { content: '\2190'; }
+.h5peditor-map-annotation .hma-lp-c::before  { content: '\2022'; }
+.h5peditor-map-annotation .hma-lp-e::before  { content: '\2192'; }
+.h5peditor-map-annotation .hma-lp-sw::before { content: '\2199'; }
+.h5peditor-map-annotation .hma-lp-s::before  { content: '\2193'; }
+.h5peditor-map-annotation .hma-lp-se::before { content: '\2198'; }
+
+/* Pildi väljad (Lisa pilt) */
+.h5peditor-map-annotation .hma-image-fields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0.1em 0.2em 0.3em 1.65em;
+}
+.h5peditor-map-annotation .hma-image-url { flex: 1 1 12em; min-width: 8em; }
+.h5peditor-map-annotation .hma-image-w { width: 4.5em; }
+
+.h5peditor-map-annotation .hma-image-fields {
+  display: block;
+}
+.h5peditor-map-annotation .hma-image-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: 0.3em;
+}
+.h5peditor-map-annotation .hma-image-url { flex: 1 1 10em; min-width: 6em; }
+.h5peditor-map-annotation .hma-image-w { width: 4.5em; }
+.h5peditor-map-annotation .hma-image-upload {
+  font-size: 0.85em;
+  padding: 0.25em 0.7em;
+  border: 1px solid #b8c5d1;
+  border-radius: 0.4em;
+  background: #f5f7fa;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.h5peditor-map-annotation .hma-labelpos-toggle {
+  font: inherit;
+  font-size: 0.8em;
+  color: #6b7785;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.h5peditor-map-annotation .hma-lp-caret { font-size: 0.9em; }
+
+/* objectImages: sisemine jälgimisloend, peidetud */
+.field-name-objectImages,
+.field-name-objectimages,
+.h5peditor .field-name-objectImages { display: none !important; }
+
+/* Pildi- ja asukohasektsioon: oma täisrida (mitte nime kõrval) */
+.h5peditor-map-annotation .hma-image-section { flex-basis: 100%; width: 100%; }
+.h5peditor-map-annotation .hma-labelpos { flex-basis: 100%; width: 100%; }
+.h5peditor-map-annotation .hma-image-preview {
+  display: block;
+  max-width: 8em;
+  max-height: 5em;
+  margin-top: 0.3em;
+  border: 1px solid #d6dee7;
+  border-radius: 0.3em;
+}
