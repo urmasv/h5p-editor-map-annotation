@@ -1,4 +1,4 @@
-# H5PEditor.MapAnnotation 1.8.32
+# H5PEditor.MapAnnotation
 
 [English](#english) · [Eesti](#eesti)
 
